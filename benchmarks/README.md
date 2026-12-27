@@ -18,6 +18,7 @@ Each directory compares Caladan with published results or another solver. It hol
 | [meep_2d](meep_2d) | Edge loss of finite 2D crystals | Meep |
 | [liu_2012](liu_2012) | Transmission of the same slab | S4 |
 | [cerjan_2019](cerjan_2019) | Bound states of a slab between columns | Meep |
+| [mask](mask) | Modes after a GDSII export, rounding and readback | gdstk |
 | [cost](cost) | Time and peak memory of the solvers on Linux | None |
 
 ## Rerun
@@ -33,6 +34,6 @@ python -m benchmarks liang_2011 wenzel_2025/linewidth.csv   # only these
 - `--checkpoint-dir DIR` keeps completed records, so an interrupted run can resume.
 - `--manifest FILE` records versions, thread settings and reference hashes.
 
-`python -m benchmarks --help` explains each option. Meep, S4, grcwa, cwt3d, Legume and matplotlib are needed only to recompute external references or draw figures.
+`python -m benchmarks --help` explains each option. Meep, S4, grcwa, cwt3d, Legume, gdstk and matplotlib are needed only to recompute external references or draw figures.
 
 [`export.py`](export.py) builds S4 and Meep models from a Caladan structure.
