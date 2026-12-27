@@ -6,6 +6,7 @@ Caladan computes the coupling at the Bragg frequency and leaves out guided TM wa
 export OPENBLAS_NUM_THREADS=1
 python -m benchmarks.own_frequency.run finite      # two minutes on four cores
 python -m benchmarks.own_frequency.run thickness   # seven minutes, needs grcwa
+python -m benchmarks.own_frequency.run limit       # 15 minutes, needs grcwa
 ```
 
 ## Bragg frequency
@@ -28,6 +29,16 @@ Q of band C at Γ as the film thickness moves a TM mode through it, for triangle
 
 - **The surface loss of band C is up to 2.2 times too high.** Solving at its own frequency does not change this.
 - Folding the TM waves into the four-wave matrix fails near the crossing, where the TM mode acts as a fifth wave.
-- RCWA changes by at most 1.6% from 101 to 197 orders.
 
 [thickness.csv](thickness.csv) holds every band and model.
+
+## When Caladan warns
+
+`solve_coupling` warns if the distance between a TM mode and a band edge is below six times their coupling. Nine other stacks tested this limit against RCWA ([limit.csv](limit.csv)):
+
+| Bands | Number | Q wrong by more than 10% | Largest error |
+|---|---:|---:|---|
+| Flagged | 16 | 8 | 2.6 times too low |
+| Not flagged | 20 | 9 | 24% too low |
+
+**No warning does not mean that the loss is right.** Three bands that are not flagged are 21 to 24% off, partly because of the fixed Bragg frequency. RCWA has not converged for some weak modes.

@@ -61,7 +61,7 @@ The [examples](examples/README.md) cover materials, design sweeps, beams and out
 
 Caladan is suited to low-contrast semiconductor PCSELs. For a typical laser, band-edge frequencies agree with rigorous coupled-wave analysis (RCWA) within 0.2%. The loss of strongly radiating modes is up to 30% too high for air holes and at most 5% too high at a hole index of 2.5 to 3. See the [validity range](benchmarks/rcwa/README.md#validity-range).
 
-**The model leaves out guided TM modes.** They matter when one lies close to the laser mode, so check a final design with a full-wave solver.
+**The model leaves out guided TM modes.** One close to the laser mode can change its loss by more than two times. `solve_coupling` [warns](benchmarks/own_frequency/README.md#when-caladan-warns) then, as it does for the example above. Check a final design with a full-wave solver.
 
 The [benchmarks](benchmarks/README.md) compare Caladan with published results, RCWA and Meep, and record where they disagree.
 

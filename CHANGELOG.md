@@ -27,6 +27,7 @@
 - `solve_sensitivities` differentiates frequency, wavelength and power loss with a design parameter. ([#96](https://github.com/oakb1ack/caladan/issues/96))
 - `Coupling.repeated` holds the contribution of repeated scattering.
 - `solve_coupling` warns when large holes make repeated scattering diverge.
+- `solve_coupling` warns when a guided TM mode is close enough to a band edge to change its loss. ([#364](https://github.com/oakb1ack/caladan/issues/364))
 
 ### Fixed
 
