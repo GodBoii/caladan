@@ -58,6 +58,7 @@ Caladan solves the waves at the Bragg frequency, while bright modes lie up to 6%
 The reference is RCWA extrapolated in the number of orders, or Meep for the [Fan slab](../fan_2002).
 
 - The solver keeps the Bragg frequency ([#364](https://github.com/oakb1ack/caladan/issues/364)).
+- The excess grows with `mode.omega / reference.omega - 1`, without a common limit ([frequency.py](frequency.py)).
 - Other guided waves, including TM, change the bright Q by at most 2.2% if each mode is solved at its own frequency.
 
 ## Distance to the surface
