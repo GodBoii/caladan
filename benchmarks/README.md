@@ -20,6 +20,7 @@ Each directory compares Caladan with published results or another solver. It hol
 | [cerjan_2019](cerjan_2019) | Bound states of a slab between columns | Meep |
 | [mask](mask) | Modes after a GDSII export, rounding and readback | gdstk |
 | [crosscheck](crosscheck) | Any periodic design, checked with one command | Meep, S4 |
+| [own_frequency](own_frequency) | Effect of the fixed Bragg frequency and of guided TM modes | grcwa |
 | [cost](cost) | Time and peak memory of the solvers on Linux | None |
 
 ## Rerun
